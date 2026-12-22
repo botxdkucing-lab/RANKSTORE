@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BANDIT'S SMP | Toko Rank</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a1f0d;--paper:#ecd39c;--red:#9e2b1c;--gold:#ffc83d;--night:#2a1630}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 17px/1.5 'Zilla Slab',Georgia,serif;color:var(--ink);text-align:center;background:#4a2a16 repeating-linear-gradient(0deg,#0000 0 88px,#1d0d05 88px 92px)}
+h1,h2,h3,.rye{font-family:Rye,Georgia,serif;font-weight:400}
+header{position:relative;overflow:hidden;padding:56px 16px 130px;color:var(--paper);background:radial-gradient(circle at 50% 78%,#ffe08a 0 70px,#ffb03a66 72px 130px,#0000 220px),linear-gradient(var(--night),#8c2f39 55%,#e8722a)}
+header:after{content:"";position:absolute;inset:auto 0 0;height:90px;background:#2b1409;clip-path:polygon(0 45%,8% 45%,11% 0,22% 0,26% 60%,48% 80%,66% 65%,70% 20%,78% 20%,82% 5%,89% 5%,93% 55%,100% 55%,100% 100%,0 100%)}
+h1{font-size:clamp(2.6rem,11vw,6rem);line-height:1.05;color:var(--gold);text-shadow:4px 4px 0 #2b1409}
+header p{max-width:30ch;margin:14px auto 24px;font-size:1.3rem}
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--gold);color:var(--ink);font:700 1.1rem 'Zilla Slab',serif;padding:11px 22px;box-shadow:0 5px 0 var(--ink);cursor:pointer;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:8px;padding:12px 8px;background:#2b1409}
+nav button{flex:1;max-width:170px;padding:9px 4px;background:#8a5529;color:var(--paper);border:2px solid #c99a5b;font:400 1rem Rye,serif;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:#fff}
+nav small{display:block;font:700 .75rem 'Zilla Slab',serif}
+main{max-width:1050px;margin:auto;padding:28px 16px}
+.hint{color:var(--paper);font-size:1.15rem;margin-bottom:34px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:36px 24px}
+article{position:relative;padding:28px 18px 24px;background:radial-gradient(#f6e3b4 45%,var(--paper) 70%,#b98d50);box-shadow:0 14px 24px #0008;transform:rotate(-1deg)}
+article:nth-child(even){transform:rotate(1deg)}
+article:before{content:"";position:absolute;top:10px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ddd,#333);box-shadow:0 3px 4px #0007}
+h2{font-size:2.4rem;border-bottom:4px double var(--ink)}
+.face{font-size:3.4rem;width:110px;margin:12px auto;border:4px solid var(--ink);background:#c9a263}
+h3{font-size:1.5rem}
+.price{font:400 2.5rem/1.2 Rye,serif;color:var(--red);margin-top:6px}
+.day{font-weight:700}
+.deal{min-height:84px;margin:12px 0;padding:8px;border:2px dashed var(--ink)}
+.stamp{display:inline-block;margin-top:4px;padding:1px 10px;border:3px solid var(--red);color:var(--red);font-family:Rye,serif;transform:rotate(-4deg)}
+ul{list-style:none;margin-bottom:18px}
+li{display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px solid #3a1f0d44}
+li.on{background:var(--ink);color:var(--gold)}
+.best{outline:6px solid var(--gold);outline-offset:-2px}
+.tag{position:absolute;top:-16px;right:-8px;background:var(--red);color:#fff;padding:4px 12px;font-family:Rye,serif;transform:rotate(6deg)}
+.how{margin-top:48px;padding:24px;background:var(--paper);border:6px solid var(--ink)}
+.how ol{text-align:left;max-width:420px;margin:12px auto 0;padding-left:22px}
+footer{padding:28px 16px;background:#2b1409;color:var(--paper)}
+dialog{margin:auto;width:min(92vw,390px);padding:24px;text-align:center;background:var(--paper);color:var(--ink);border:6px solid var(--ink)}
+dialog::backdrop{background:#000b}
+input{width:100%;margin:12px 0;padding:11px;font:inherit;border:3px solid var(--ink);background:#fff8e6}
+.alt{margin:14px 0;padding:12px;border:3px solid var(--red)}
+.link{background:none;border:0;margin-top:16px;font:inherit;text-decoration:underline;color:var(--ink);cursor:pointer}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.tag{animation:p 1.8s ease-in-out infinite}@keyframes p{50%{transform:rotate(-3deg) scale(1.08)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>BANDIT'S SMP</h1>
+  <p>Rank 1 bulan lebih murah daripada beli paket 1 minggu dua kali.</p>
+  <a class="btn" href="#toko">Pilih rank kamu</a>
+</header>
+<nav id="toko" aria-label="Durasi rank">
+  <button data-d="0">3 Hari</button>
+  <button data-d="1">1 Minggu</button>
+  <button data-d="2">1 Bulan<small>🔥 Best value</small></button>
+</nav>
+<main>
+  <p class="hint">Makin lama durasinya, makin murah harga per harinya.</p>
+  <div id="grid"></div>
+  <section class="how">
+    <h2>Cara beli</h2>
+    <ol><li style="display:list-item">Pilih durasi dan rank.</li><li style="display:list-item">Tulis nickname kamu.</li><li style="display:list-item">Kirim pesanan lewat WhatsApp, lalu bayar ke admin.</li></ol>
+  </section>
+</main>
+<footer><p class="rye">BANDIT'S SMP</p><p>Sampai ketemu di server, koboi.</p></footer>
+
+<dialog id="dlg">
+  <h3 id="judul"></h3>
+  <div id="upsell" class="alt"></div>
+  <label for="nick">Nickname di server</label>
+  <input id="nick" autocomplete="off" placeholder="Contoh: KoboiKeren">
+  <a id="kirim" class="btn" target="_blank" rel="noopener">Pesan lewat WhatsApp</a><br>
+  <button class="link" onclick="dlg.close()">Batal</button>
+</dialog>
+
+<script>
+// Nomor WhatsApp admin (format 62...)
+const NOMOR_WA = "6285134222598";
+const RANK = [
+  ["🤠","Cowboy",3000,6000,10000],
+  ["🏴","Bandit",7000,15000,25000],
+  ["⭐","Sheriff",15000,30000,50000],
+  ["🎩","Mayor",22000,45000,75000],
+  ["🎯","Bounty Hunters",30000,60000,100000],
+  ["👑","Bangsawan",37000,75000,125000]
+];
+const NAMA = ["3 hari","1 minggu","1 bulan"], HARI = [3,7,30];
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+let dur = 2, pilih = 0;
+const $ = id => document.getElementById(id);
+
+function render(){
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === dur));
+  $("grid").innerHTML = RANK.map(([ikon,nama,...h], i) => {
+    const hemat = h[1]*4 - h[2];
+    const deal = dur === 2
+      ? `Beli mingguan 4 kali: <s>${rp(h[1]*4)}</s><br><span class="stamp">Hemat ${rp(hemat)}</span>`
+      : `Tambah <b>${rp(h[2]-h[dur])}</b> aja, durasinya jadi <b>30 hari</b>, bukan ${HARI[dur]} hari.`;
+    return `<article class="${dur===2?'best':''}">
+      ${dur===2 && i===2 ? '<span class="tag">Rekomendasi</span>' : ''}
+      <h2>WANTED</h2><div class="face">${ikon}</div><h3>${nama}</h3>
+      <p class="price">${rp(h[dur])}</p>
+      <p class="day">${NAMA[dur]}, sekitar ${rp(h[dur]/HARI[dur])} per hari</p>
+      <div class="deal">${deal}</div>
+      <ul>${h.map((x,d) => `<li class="${d===dur?'on':''}"><span>${NAMA[d]}</span><span>${rp(x)}</span></li>`).join("")}</ul>
+      <button class="btn" onclick="buka(${i})">Ambil ${nama}</button>
+    </article>`;
+  }).join("");
+}
+
+function pesan(){
+  const r = RANK[pilih];
+  $("judul").textContent = `${r[1]}, ${NAMA[dur]}: ${rp(r[dur+2])}`;
+  const teks = `Halo admin BANDIT'S SMP, aku mau beli rank ${r[1]} ${NAMA[dur]} (${rp(r[dur+2])}). Nickname: ${$("nick").value.trim() || "-"}`;
+  $("kirim").href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
+  $("upsell").hidden = dur === 2;
+  if (dur < 2) $("upsell").innerHTML = `<b>Tunggu, koboi!</b><br>Tambah ${rp(r[4]-r[dur+2])} dapat 1 bulan penuh.<br><br><button class="btn" onclick="naik()">Ganti ke 1 bulan</button>`;
+}
+function buka(i){ pilih = i; pesan(); $("dlg").showModal(); }
+function naik(){ dur = 2; render(); pesan(); }
+$("nick").oninput = pesan;
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { dur = +b.dataset.d; render(); });
+render();
+</script>
+</body>
+</html>
